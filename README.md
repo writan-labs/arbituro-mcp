@@ -10,14 +10,24 @@ Your coding agent does the work and asks. The decision stays with a person.
 
 ## What your agent can do
 
+- **Work what you handed it.** "Work my jobs in Arbituro" lists the jobs you handed your coding agent,
+  in the board's order, and it works them one at a time.
 - **Read the contract before writing.** `get_job` gives the job in full: the description, the plan a
-  person approved, and every done-when clause with who or what decides it.
-- **Work where the job says.** The job names a branch. Commits that carry the job's key appear on the
-  job as they are pushed, and the pull request links itself.
+  person approved, and every done-when clause with who or what decides it, and ends with what is still
+  the agent's to do.
+- **Shape a job before working it.** Where a job you handed it is still being shaped, the agent asks
+  you what it needs and proposes the title, the description, the done-when and what the job leaves
+  behind, for a person to accept.
+- **Show you first.** Where a job asks for mockups first, the agent shows you the screens in its
+  session, builds once you say yes, and logs what was agreed on the job.
+- **Work where the job says.** The job names a branch. On GitHub, commits that carry the job's key
+  appear on the job as they are pushed, and the pull request links itself. A GitLab merge request is
+  linked with `link_pull_request`.
 - **Let CI decide what CI can.** A clause "decided by the `test` check" is ticked by that check on the
   linked pull request, and by nothing else.
-- **Ask a person for the rest.** `claim_done` records what the agent checked against a clause, and
-  the person who decides it is asked in one press.
+- **Ask a person for the rest.** `claim_done` records what the agent checked against a clause, pinned
+  to the commit it was made against, with screenshots where the clause is about a screen. The person
+  who decides it is asked in one press.
 - **File a document.** Where a job asks for a document, a memo or a slide deck, `file_result` files
   it as Markdown.
 - **Leave a trail.** Notes, proposals and new jobs are written under your name, and every call is on
@@ -102,8 +112,8 @@ Add the server to `.vscode/mcp.json`:
 ### Everything else
 
 Any client that speaks MCP over streamable HTTP with OAuth can connect to
-`https://app.arbituro.com/mcp`. [docs/install.md](docs/install.md) has the configuration for
-Windsurf, OpenCode and others.
+`https://app.arbituro.com/mcp`, and so can a custom connector in Claude or ChatGPT.
+[docs/install.md](docs/install.md) has the configuration for Windsurf, OpenCode and others.
 
 ### The skills, in any harness
 
@@ -118,15 +128,21 @@ npx skills add writan-labs/arbituro-mcp
 
 | Skill | Use it to |
 | --- | --- |
-| [`arbituro-work-job`](skills/arbituro-work-job/SKILL.md) | Work one job to its done-when: read it, branch, commit with its key, link the pull request, claim what you checked, leave a note. |
-| [`arbituro-catch-up`](skills/arbituro-catch-up/SKILL.md) | See what is yours, what waits on you, and what happened in a project since you last looked. |
+| [`arbituro-work-job`](skills/arbituro-work-job/SKILL.md) | Work your jobs to their done-when: read each, shape it where it needs shaping, show mockups where it asks, branch, commit with its key, link the pull request, claim what you checked, leave a note. |
+| [`arbituro-catch-up`](skills/arbituro-catch-up/SKILL.md) | See what is yours, what you handed your coding agent, what waits on you, and what happened in a project since you last looked. |
 | [`arbituro-file-job`](skills/arbituro-file-job/SKILL.md) | File work you found as a new job, after checking nobody already has. |
 | [`arbituro-file-result`](skills/arbituro-file-result/SKILL.md) | Write and file the document, memo or slide deck a job asks for. |
 
-Then say it the way the job page does:
+Then hand it a job the way the job page does, with **Hand to your coding agent**:
 
 ```text
-Work ARB-12 in Arbituro.
+Work ARB-12, "Copy a job's link", in Arbituro.
+```
+
+Or work everything you handed it, in the board's order:
+
+```text
+Work my jobs in Arbituro.
 ```
 
 ## One workspace, or all of yours
@@ -156,9 +172,10 @@ More in [docs/security.md](docs/security.md). To report a vulnerability, see [SE
 
 ## For programs
 
-The same operations are a JSON API at `https://app.arbituro.com/api/v1`, described by one OpenAPI
-document at [`/api/v1/openapi.json`](https://app.arbituro.com/api/v1/openapi.json). It takes an API
-key made in your settings, for one workspace.
+The same reads and writes, apart from `log_approach`, are a JSON API at
+`https://app.arbituro.com/api/v1`, described by one OpenAPI document at
+[`/api/v1/openapi.json`](https://app.arbituro.com/api/v1/openapi.json). It takes an API key made in
+**Settings → Keys and coding agent**, for one workspace, or an OAuth token for that address.
 
 ## What is in this repository
 

@@ -1,7 +1,7 @@
 {
   "name": "arbituro",
   "displayName": "Arbituro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work Arbituro jobs from your coding agent: read the done-when, link the pull request, claim what you checked.",
   "author": { "name": "Writan Labs", "email": "support@arbituro.com", "url": "https://arbituro.com" },
   "homepage": "https://arbituro.com",

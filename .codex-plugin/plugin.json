@@ -1,6 +1,6 @@
 {
   "name": "arbituro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work Arbituro jobs from your coding agent: read the done-when, link the pull request, claim what you checked.",
   "author": { "name": "Writan Labs", "email": "support@arbituro.com", "url": "https://arbituro.com" },
   "homepage": "https://arbituro.com",
@@ -19,6 +19,6 @@
     "websiteURL": "https://arbituro.com",
     "privacyPolicyURL": "https://app.arbituro.com/legal/privacy",
     "termsOfServiceURL": "https://app.arbituro.com/legal/terms",
-    "defaultPrompt": ["Work ARB-12 in Arbituro.", "What is waiting on me in Arbituro?"]
+    "defaultPrompt": ["Work my jobs in Arbituro.", "What's mine in Arbituro?", "Work ARB-12 in Arbituro."]
   }
 }

@@ -17,8 +17,18 @@ Call `get_job`. Note:
 - The done-when. The document has to make each clause true, or be honest about which it does not.
 - The approved plan, if there is one.
 
-If the expected result is a pull request, an issue or nothing, `file_result` is refused. Use
-`arbituro-work-job` instead. If none has been chosen, ask with `post_note`.
+If the expected result is a pull request, an issue or nothing to file, `file_result` is refused. Use
+`arbituro-work-job` instead.
+
+If it is not chosen, and the job was handed to you, propose it with `propose_job_update`: `result` set
+to `document`, `memo` or `deck`, with a `rationale` that says why. A person accepts it in Arbituro, and
+you file once they have. If the job is not yours to shape, ask with `post_note`.
+
+If `get_job` says the job is worked by somebody else's coding agent, it is not yours to file. Leave a
+note if you have something to say.
+
+`get_job` lists under **Filed** what the job has already filed, with the opening of each. Read it
+before you write, so the next version builds on the last.
 
 Call `search` with `searchScope: "vault"` for the project's settled documents before you write, and
 cite what you use.
@@ -63,6 +73,7 @@ Filing ticks nothing and does not finish the job. The person who judges the job 
 it, and finishing is their verdict.
 
 - For each clause a person decides, call `claim_done` with where in the document it is met.
+- Follow the `Next:` block the answer ends with. It says what is still yours on the job.
 - Leave a note with `post_note`: what you filed, what it does not cover, and what you could not
   check.
 
