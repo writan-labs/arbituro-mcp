@@ -114,9 +114,13 @@ In `opencode.json`:
 }
 ```
 
+## Claude and ChatGPT
+
+Add the address as a custom connector.
+
 ## Any other client
 
-Give it the address and choose streamable HTTP. The client reads
+Give it the address and choose streamable HTTP, and name the server `arbituro`. The client reads
 `https://app.arbituro.com/.well-known/oauth-protected-resource/mcp` to find where to sign in, and
 registers itself. A client that supports neither Client ID Metadata Documents nor Dynamic Client
 Registration cannot connect.
@@ -133,6 +137,21 @@ One skill, for one agent:
 
 ```bash
 npx skills add writan-labs/arbituro-mcp --skill arbituro-work-job -a claude-code
+```
+
+## Then
+
+**Settings → Keys and coding agent** in Arbituro gives the lines for Claude Code, Codex, Cursor and VS
+Code with your workspace's address, and says when your coding agent's first call lands. Ask it:
+
+```text
+What's mine in Arbituro?
+```
+
+From then on, hand it a job from the job page, or say:
+
+```text
+Work my jobs in Arbituro.
 ```
 
 ## Your repository's AGENTS.md

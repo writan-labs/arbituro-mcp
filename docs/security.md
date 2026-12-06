@@ -31,9 +31,25 @@ An agent that has read a note in one workspace carries it into whatever it does 
 
 ## What an agent cannot do
 
-No tool approves, signs, merges, sends, publishes, spends, deletes or changes access. Two of the six
-writes raise a decision for a person and change nothing. `link_pull_request` reads one pull request
-through your workspace's GitHub connection and writes nothing to GitHub.
+No tool approves, signs, merges, sends, publishes, spends, deletes or changes access. Two of the seven
+writes, a proposal and a claim, raise a decision for a person and change nothing. `log_approach` is a
+record on the job that nobody approves. `link_pull_request` reads one pull request through your
+workspace's GitHub connection, or one merge request through its GitLab connection, and writes nothing
+to either.
+
+## A handed job is held
+
+When you hand a job to your coding agent, it holds the job. Somebody else's coding agent can read it
+and leave a note, and every other write on it is refused, so two coding agents never work one job at
+once.
+
+## Pictures
+
+A claim's screenshots and an approach's mockups never pass through the model. The tool's answer gives
+one link per picture, and the agent's own shell sends the file there. Each link takes one picture,
+closes after ten minutes, and is the only credential the upload needs. Only a PNG, JPEG or WebP of up
+to 5 MB is taken, and none of its metadata is kept. The pictures are shown to anyone who can open the
+job.
 
 ## What is recorded
 

@@ -25,6 +25,9 @@ Call `create_job` with:
   - What you found, with the file, command or error that shows it.
   - Why it matters, in a sentence.
   - What you did not check.
+  - Related jobs in the same project, by key, such as `ARB-4`. A key written in a job's description
+    or in a note on it links the two jobs: the job page shows where each stands, and an agent in
+    Arbituro that works this job is given them.
 
 Leave out how to fix it unless you know. Leave out a done-when: a person agrees that on the job.
 
@@ -38,8 +41,9 @@ that job's closing note too.
 ## Changing a job that exists
 
 You cannot edit a job. To suggest a better title, description or extra done-when clauses, call
-`propose_job_update` with a `rationale` that says what you found. The job's owner accepts, edits or
-dismisses it in one press.
+`propose_job_update` with a `rationale` that says what you found. While `get_job` says the job's
+expected result is not chosen, you can propose that too, with `result`. The job's owner accepts, edits
+or dismisses it in one press.
 
 ## What not to put in a job
 
