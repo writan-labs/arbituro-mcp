@@ -48,8 +48,8 @@ once.
 A claim's screenshots and an approach's mockups never pass through the model. The tool's answer gives
 one link per picture, and the agent's own shell sends the file there. Each link takes one picture,
 closes after ten minutes, and is the only credential the upload needs. Only a PNG, JPEG or WebP of up
-to 5 MB is taken, and it is re-encoded on arrival, so it keeps no metadata. The pictures are shown to
-anyone who can open the job.
+to 5 MB is taken, and none of its metadata is kept. The pictures are shown to anyone who can open the
+job.
 
 ## What is recorded
 

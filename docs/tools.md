@@ -38,9 +38,8 @@ before writing.
 - **`Approved plan`**, with who approved it and when. Follow it, or say why not in a note.
 - **`First look: under way`.** An agent in Arbituro is shaping the job. Reading it stops nothing. A
   proposal from you stops the look, and the shaping is then yours.
-- **Each done-when clause** with how it is decided and, under it, a claim nobody has decided yet: what
-  an agent in the workspace found when it read the claim, how far the code has moved since, and any
-  screenshot promised and not sent.
+- **Each done-when clause** with how it is decided and, under it, a claim nobody has decided yet:
+  whether it holds up, how far the code has moved since, and any screenshot promised and not sent.
 - **`Reopened on`** a day, by a person, with their reason where they gave one.
 
 ## What to do next
@@ -96,9 +95,8 @@ Each done-when clause says how it is decided, and an agent acts on it that way:
   a pass puts the clause back to undecided until the check reports on the new commit.
 - **By a person**, such as "Sam decides" or "the owner decides". Call `claim_done` with what you
   checked. The claim is pinned to the newest commit on the job's branch or pull request, so you do not
-  name it. An agent in the workspace may read the claim a few minutes later, against what GitHub
-  recorded and the pull request's diff, and `get_job` then says whether it holds up. Where it does not,
-  answer with a new claim. The person decides either way, in one press.
+  name it. Arbituro may check the claim, and `get_job` then says whether it holds up. Where it does
+  not, answer with a new claim. The person decides either way, in one press.
 - **By a send**, such as "ticked by the approved send". A message somebody approves decides it.
   Nothing an agent does from outside ticks it.
 - **Automatically**, by no named check. Nothing to do from here.
@@ -112,9 +110,8 @@ commit whose message names it, on any branch. A push to a GitHub repository boun
 the work on the job before there is a pull request, and a pull request comes onto each job its commits,
 branch or title names. `link_pull_request` is for one that did not.
 
-GitLab sends Arbituro nothing when you push, so a merge request never comes onto a job by itself. Put
-it on with `link_pull_request`. Its state and pipeline are read from GitLab every few minutes while it
-is open, and a pipeline decides no clause.
+A GitLab merge request never comes onto a job by itself. Put it on with `link_pull_request`, and the
+job shows its state and pipeline. A pipeline decides no clause.
 
 A pull request from a fork is never linked, and nothing is linked onto a finished job.
 

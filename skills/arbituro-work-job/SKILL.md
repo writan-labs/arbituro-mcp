@@ -110,9 +110,8 @@ Claim only what you checked. A claim with nothing behind it costs a person a dec
 - **Where the clause is about what a screen shows**, take screenshots and name each by a caption in
   `screenshots`, at most six. Send each file to the link the answer gives, as for mockups. A clause a
   number or a command proves gets none.
-- **An agent in the workspace may read your claim** a few minutes later, against what GitHub recorded
-  and the pull request's diff. `get_job` then says whether it holds up. Where it does not, fix what it
-  names and answer with a new claim. If you push after claiming, `get_job` says how far the code has
+- **Arbituro may check your claim**, and `get_job` then says whether it holds up. Where it does not,
+  fix what it names and answer with a new claim. If you push after claiming, `get_job` says how far the code has
   moved since. Claim again once you have checked the new code.
 
 You never tick a clause and never change one.
